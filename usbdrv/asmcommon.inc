@@ -4,7 +4,7 @@
  * Creation Date: 2007-11-05
  * Tabsize: 4
  * Copyright: (c) 2007 by OBJECTIVE DEVELOPMENT Software GmbH
- * License: GNU GPL v2 (see License.txt), GNU GPL v3 or proprietary (CommercialLicense.txt)
+ * License: GNU GPL v2 (see License.txt) or GNU GPL v3
  */
 
 /* Do not link this file! Link usbdrvasm.S instead, which includes the
@@ -14,7 +14,7 @@
 /*
 General Description:
 This file contains assembler code which is shared among the USB driver
-implementations for different CPU cocks. Since the code must be inserted
+implementations for different CPU clocks. Since the code must be inserted
 in the middle of the module, it's split out into this file and #included.
 
 Jump destinations called from outside:

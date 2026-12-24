@@ -5,16 +5,14 @@
 # Creation Date: 2008-04-18
 # Tabsize: 4
 # Copyright: (c) 2008 by OBJECTIVE DEVELOPMENT Software GmbH
-# License: GNU GPL v2 (see License.txt), GNU GPL v3 or proprietary (CommercialLicense.txt)
+# License: GNU GPL v2 (see License.txt) or GNU GPL v3
 
-# This script was created for Mac OS X with EAGLE and ImageMagick installed
 # The "open" command is specific to Mac OS X and is used to start GUI
 # applications or open files and directories.
 
 name=vusb
 
 #PATH="$PATH"
-eagle=~/Applications/EAGLE/EAGLE.app/Contents/MacOS/EAGLE
 
 #-------------------------------------------------------------------
 # initial user dialog:
@@ -42,7 +40,7 @@ if [ "$1" = public ]; then
         echo "Release is not documented in usbdrv/Changelog.txt, please do that!"
         exit 1
     fi
-    cat << EOF | sed -n -f /dev/stdin usbdrv/usbdrv.h >usbdrv/usbdrv.h.new
+    cat << EOF | sed -n -f - usbdrv/usbdrv.h >usbdrv/usbdrv.h.new
 /^\( [*] \)\{0,1\}[+].*\$/ d
 s/^#define USBDRV_VERSION .*\$/#define USBDRV_VERSION  $today/g
 p
@@ -69,18 +67,13 @@ if [ "$isPublic" != yes ]; then
 	version="$version"-priv
 else
     (
-        currentGcc=`avr-gcc-select | awk '{print $NF}'`
         cd tests
-        for i in 3 4; do
-            avr-gcc-select $i >/dev/null 2>&1
-            gccvers=`avr-gcc --version | awk '{print $NF; exit}'`
-            file=sizes-$version-gcc$gccvers.txt
-            make sizes
-            mv sizes.txt sizes-reference/$file
-            git add sizes-reference/$file
-        done
+        gccvers=`avr-gcc --version | awk '{print $NF; exit}'`
+        file=sizes-$version-gcc$gccvers.txt
+        make sizes
+        mv sizes.txt sizes-reference/$file
+        git add sizes-reference/$file
         git commit -m "RELEASE: Added sizes files for this version"
-        avr-gcc-select $currentGcc
     )
 	echo "Tagging as version $version"
     git tag "releases/$version"
@@ -100,27 +93,6 @@ git archive --format tar "$branch" | tar -x -C "/tmp/$pkgname"
 cd "/tmp/$pkgname"
 
 #-------------------------------------------------------------------
-# Automatically create PNG files from EAGLE design
-#-------------------------------------------------------------------
-
-# Script for exporting circuit diagram:
-tname="mkdist-$$"
-cat >/tmp/$tname.scr <<EOF
-EXPORT IMAGE 'circuits/image.png' monochrome 300;
-QUIT
-EOF
-
-# Copy the schematics file and run the script on it:
-for i in circuits/*.sch; do
-    rm -f "circuits/image.png"
-    cp "$i" /tmp/$tname.sch
-    $eagle -S/tmp/$tname.scr /tmp/$tname.sch
-    file=`basename -s .sch $i`
-    mv circuits/image.png circuits/$file.png
-done
-rm /tmp/$tname.scr /tmp/$tname.sch
-
-#-------------------------------------------------------------------
 # Generate all derived files
 #-------------------------------------------------------------------
 
@@ -135,7 +107,7 @@ find . -name 'make-files.sh' -exec rm '{}' \;   # remove helper scripts
 rm -f mkdist.sh README.md .gitignore
 (
     cd usbdrv
-    cp Changelog.txt License.txt CommercialLicense.txt USB-IDs-for-free.txt USB-ID-FAQ.txt ..
+    cp Changelog.txt License.txt USB-IDs-for-free.txt USB-ID-FAQ.txt ..
 )
 cd ..
 echo "Creating /tmp/$pkgname.zip and /tmp/$pkgname.tar.gz"

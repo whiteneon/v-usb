@@ -4,7 +4,7 @@
  * Creation Date: 2008-04-29
  * Tabsize: 4
  * Copyright: (c) 2008 by OBJECTIVE DEVELOPMENT Software GmbH
- * License: GNU GPL v2 (see License.txt), GNU GPL v3 or proprietary (CommercialLicense.txt)
+ * License: GNU GPL v2 (see License.txt) or GNU GPL v3
  */
 
 /*
@@ -132,7 +132,7 @@ usbRequest_t    *rq = (void *)data;
 
     if(rq->bRequest == 0)   /* request using usbFunctionRead()/usbFunctionWrite() */
         return 0xff;
-	return 0;   /* default for not implemented requests: return no data back to host */
+    return 0;   /* default for not implemented requests: return no data back to host */
 }
 
 /* ------------------------------------------------------------------------- */

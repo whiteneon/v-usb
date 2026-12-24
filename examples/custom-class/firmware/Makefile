@@ -4,7 +4,7 @@
 # Creation Date: 2008-04-07
 # Tabsize: 4
 # Copyright: (c) 2008 by OBJECTIVE DEVELOPMENT Software GmbH
-# License: GNU GPL v2 (see License.txt), GNU GPL v3 or proprietary (CommercialLicense.txt)
+# License: GNU GPL v2 (see License.txt) or GNU GPL v3
 
 DEVICE  = atmega168
 F_CPU   = 16000000	# in Hz
@@ -142,7 +142,7 @@ clean:
 
 # file targets:
 
-# Since we don't want to ship the driver multipe times, we copy it into this project:
+# Since we don't want to ship the driver multiple times, we copy it into this project:
 usbdrv:
 	cp -r ../../../usbdrv .
 

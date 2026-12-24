@@ -327,3 +327,16 @@ Scroll down to the bottom to see the most recent changes.
   - Prepared repository for github.com.
 
 * Release 2012-12-06
+
+  - Removed the commercial license (CommercialLicense.txt). V-USB is now
+    available under the GNU GPL v2 or v3 only.
+  - Rewrote USB-ID-FAQ.txt with information on how to choose USB IDs for
+    hobby projects.
+  - Updated USB-IDs-for-free.txt and source code comments to clarify that the
+    shared VID/PID pairs are not assigned to anybody, not authorized by the
+    USB-IF and not guaranteed to be free of conflicts.
+  - Support USB descriptors larger than 255 bytes.
+  - Updated to libusb-1.0.
+  - New 18 MHz module which checks CRC.
+
+* Release 2026-11-23

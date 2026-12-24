@@ -4,7 +4,7 @@
  * Creation Date: 2004-12-29
  * Tabsize: 4
  * Copyright: (c) 2005 by OBJECTIVE DEVELOPMENT Software GmbH
- * License: GNU GPL v2 (see License.txt), GNU GPL v3 or proprietary (CommercialLicense.txt)
+ * License: GNU GPL v2 (see License.txt) or GNU GPL v3
  */
 
 #ifndef __usbdrv_h_included__
@@ -136,7 +136,7 @@ extern "C" {
 /* --------------------------- Module Interface ---------------------------- */
 /* ------------------------------------------------------------------------- */
 
-#define USBDRV_VERSION  20121206
+#define USBDRV_VERSION  20261123
 /* This define uniquely identifies a driver version. It is a decimal number
  * constructed from the driver's release date in the form YYYYMMDD. If the
  * driver's behavior or interface changes, you can use this constant to
@@ -546,7 +546,7 @@ int usbDescriptorStringSerialNumber[];
 
 #if !defined __ASSEMBLER__ && (!defined USB_CFG_VENDOR_ID || !defined USB_CFG_DEVICE_ID)
 #warning "You should define USB_CFG_VENDOR_ID and USB_CFG_DEVICE_ID in usbconfig.h"
-/* If the user has not defined IDs, we default to obdev's free IDs.
+/* If the user has not defined IDs, we default to the free shared IDs.
  * See USB-IDs-for-free.txt for details.
  */
 #endif
@@ -562,7 +562,7 @@ int usbDescriptorStringSerialNumber[];
 #   elif USB_CFG_INTERFACE_CLASS == 2
 #       define USB_CFG_DEVICE_ID    0xe1, 0x05  /* = 0x5e1 = 1505, shared PID for CDC Modems */
 #   else
-#       define USB_CFG_DEVICE_ID    0xdc, 0x05  /* = 0x5dc = 1500, obdev's free PID */
+#       define USB_CFG_DEVICE_ID    0xdc, 0x05  /* = 0x5dc = 1500, free shared PID */
 #   endif
 #endif
 
@@ -608,7 +608,7 @@ int usbDescriptorStringSerialNumber[];
 #   endif
 #endif
 #ifndef USB_INTR_CFG_SET    /* allow user to override our default */
-#   if defined(USB_COUNT_SOF) || defined(USB_SOF_HOOK)
+#   if USB_COUNT_SOF || defined(USB_SOF_HOOK)
 #       define USB_INTR_CFG_SET (1 << ISC01)                    /* cfg for falling edge */
         /* If any SOF logic is used, the interrupt must be wired to D- where
          * we better trigger on falling edge
